@@ -19,6 +19,11 @@
     <meta name="msapplication-config" content="assets/favicons/browserconfig.xml">
     <meta name="theme-color" content="#ffffff">
     <link rel="stylesheet" href="style.css">
+    <!-- SweetAlert2 para notificaciones elegantes -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Toastify para notificaciones toast -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
 </head>
 
 <body>
@@ -80,7 +85,7 @@
   </header>
   <section class="reserva-seccion">
     <h2 aria-label="Formulario de reserva para Resto Iván">Formulario de reserva</h2>
-    <form class="reserva-form" action="#" method="post">
+    <form class="reserva-form" id="reservaForm" action="#" method="post">
       
       <!-- Nombre -->
       <label for="nombre" aria-label="Tu nombre">Nombre:</label>
@@ -144,6 +149,7 @@
         integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO" 
         crossorigin="anonymous">
 </script>
+<script src="reservas.js" defer></script>
 </body>
 
 <footer class="footer">

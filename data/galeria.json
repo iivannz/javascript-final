@@ -1,0 +1,36 @@
+{
+  "imagenes": [
+    {
+      "id": 1,
+      "src": "assets/img/plato1.jpg",
+      "alt": "Entradas frescas del restaurante",
+      "titulo": "Entradas Frescas",
+      "seccion": "entradas",
+      "descripcion": "Descubre nuestras deliciosas entradas preparadas con ingredientes frescos"
+    },
+    {
+      "id": 2,
+      "src": "assets/img/plato2.jpg",
+      "alt": "Platos principales del restaurante",
+      "titulo": "Platos Principales",
+      "seccion": "platos_principales",
+      "descripcion": "Nuestros platos principales con sabores auténticos y caseros"
+    },
+    {
+      "id": 3,
+      "src": "assets/img/plato3.jpg",
+      "alt": "Postres caseros del restaurante",
+      "titulo": "Postres Caseros",
+      "seccion": "postres",
+      "descripcion": "Endulza tu experiencia con nuestros postres artesanales"
+    },
+    {
+      "id": 4,
+      "src": "assets/img/interior.jpg",
+      "alt": "Interior del restaurante",
+      "titulo": "Ambiente Cálido",
+      "seccion": null,
+      "descripcion": "Disfruta de nuestro ambiente acogedor y familiar"
+    }
+  ]
+}

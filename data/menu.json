@@ -1,0 +1,150 @@
+{
+    "entradas": [
+    {
+        "id": 1,
+        "nombre": "Bruschettas",
+        "precio": 1500,
+        "descripcion": "Pan tostado con tomate fresco, albahaca y aceite de oliva",
+        "imagen": "assets/img/plato1.jpg"
+    },
+    {
+        "id": 2,
+        "nombre": "Empanadas criollas",
+        "precio": 1800,
+        "descripcion": "Empanadas caseras rellenas de carne, cebolla y especias",
+        "imagen": "assets/img/plato1.jpg"
+    },
+    {
+        "id": 3,
+        "nombre": "Ensalada caprese",
+        "precio": 1800,
+        "descripcion": "Tomate, mozzarella fresca, albahaca y aceite balsámico",
+        "imagen": "assets/img/plato1.jpg"
+    },
+    {
+        "id": 4,
+        "nombre": "Sopa del día",
+        "precio": 2000,
+        "descripcion": "Sopa casera preparada diariamente con ingredientes frescos",
+        "imagen": "assets/img/plato1.jpg"
+    },
+    {
+        "id": 5,
+        "nombre": "Provoleta",
+        "precio": 4200,
+        "descripcion": "Queso provolone gratinado con orégano y aceite de oliva",
+        "imagen": "assets/img/plato1.jpg"
+    }
+    ],
+    "platos_principales": [
+    {
+        "id": 6,
+        "nombre": "Milanesa napolitana",
+        "precio": 13500,
+        "descripcion": "Milanesa de carne con jamón, queso y salsa de tomate",
+        "imagen": "assets/img/plato2.jpg"
+    },
+    {
+        "id": 7,
+        "nombre": "Pasta casera con pesto",
+        "precio": 9200,
+        "descripcion": "Pasta fresca con salsa pesto de albahaca y piñones",
+        "imagen": "assets/img/plato2.jpg"
+    },
+    {
+        "id": 8,
+        "nombre": "Asado con guarnición",
+        "precio": 14000,
+        "descripcion": "Corte de carne a la parrilla con papas y ensalada",
+        "imagen": "assets/img/plato2.jpg"
+    },
+    {
+        "id": 9,
+        "nombre": "Pechuga rellena",
+        "precio": 9400,
+        "descripcion": "Pechuga de pollo rellena de espinaca y queso",
+        "imagen": "assets/img/plato2.jpg"
+    },
+    {
+        "id": 10,
+        "nombre": "Risotto de hongos",
+        "precio": 13600,
+        "descripcion": "Arroz cremoso con hongos porcini y parmesano",
+        "imagen": "assets/img/plato2.jpg"
+    }
+    ],
+    "postres": [
+    {
+        "id": 11,
+        "nombre": "Flan casero",
+        "precio": 3200,
+        "descripcion": "Flan de vainilla con caramelo líquido",
+        "imagen": "assets/img/plato3.jpg"
+    },
+    {
+        "id": 12,
+        "nombre": "Helado artesanal",
+        "precio": 2400,
+        "descripcion": "Helado casero en sabores tradicionales",
+        "imagen": "assets/img/plato3.jpg"
+    },
+    {
+        "id": 13,
+        "nombre": "Brownie con helado",
+        "precio": 3800,
+        "descripcion": "Brownie de chocolate con helado de vainilla",
+        "imagen": "assets/img/plato3.jpg"
+    },
+    {
+        "id": 14,
+        "nombre": "Cheesecake",
+        "precio": 3700,
+        "descripcion": "Torta de queso con frutos rojos",
+        "imagen": "assets/img/plato3.jpg"
+    },
+    {
+        "id": 15,
+        "nombre": "Tiramisú",
+        "precio": 3900,
+        "descripcion": "Postre italiano con café y mascarpone",
+        "imagen": "assets/img/plato3.jpg"
+    }
+    ],
+    "bebidas": [
+    {
+        "id": 16,
+        "nombre": "Agua sin gas",
+        "precio": 2800,
+        "descripcion": "Agua mineral natural",
+        "imagen": "assets/img/plato1.jpg"
+    },
+    {
+        "id": 17,
+        "nombre": "Agua con gas",
+        "precio": 2900,
+        "descripcion": "Agua mineral con gas",
+        "imagen": "assets/img/plato1.jpg"
+    },
+    {
+        "id": 18,
+        "nombre": "Gaseosa",
+        "precio": 3000,
+        "descripcion": "Bebida gaseosa en varios sabores",
+        "imagen": "assets/img/plato1.jpg"
+    },
+    {
+        "id": 19,
+        "nombre": "Cerveza artesanal",
+        "precio": 4800,
+        "descripcion": "Cerveza artesanal local",
+        "imagen": "assets/img/plato1.jpg"
+    },
+    {
+        "id": 20,
+        "nombre": "Vino por copa",
+        "precio": 2200,
+        "descripcion": "Vino tinto o blanco por copa",
+        "imagen": "assets/img/plato1.jpg"
+    }
+    ]
+    }

@@ -199,36 +199,24 @@ function toggleHistorySection() {
     }
 }
 
-function clearHistory() {
-
-    const modal = document.createElement('div');
-    modal.className = 'modal-overlay';
+async function clearHistory() {
+    const result = await Swal.fire({
+        title: '¿Limpiar historial?',
+        text: 'Esta acción eliminará todo el historial de cuentas calculadas.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Sí, limpiar',
+        cancelButtonText: 'Cancelar',
+        confirmButtonColor: '#dc3545',
+        cancelButtonColor: '#6c757d'
+    });
     
-    modal.innerHTML = `
-        <div class="modal-content">
-            <h3 class="modal-title">¿Limpiar historial?</h3>
-            <p class="modal-message">¿Está seguro de que desea eliminar todo el historial de cuentas?</p>
-            <div class="modal-buttons">
-                <button id="confirmClear" class="modal-btn modal-btn-primary">Sí, limpiar</button>
-                <button id="cancelClear" class="modal-btn modal-btn-secondary">Cancelar</button>
-            </div>
-        </div>
-    `;
-    
-    document.body.appendChild(modal);
-    
-    // Eventos para los botones
-    document.getElementById('confirmClear').addEventListener('click', function() {
+    if (result.isConfirmed) {
         historialCuentas = [];
         localStorage.removeItem('historialCalculadora');
         updateHistoryDisplay();
-        document.body.removeChild(modal);
-        showSuccessMessage('Historial limpiado exitosamente.');
-    });
-    
-    document.getElementById('cancelClear').addEventListener('click', function() {
-        document.body.removeChild(modal);
-    });
+        showSuccessMessage('Historial limpiado exitosamente');
+    }
 }
 
 function loadHistoryFromStorage() {
@@ -243,35 +231,25 @@ function loadHistoryFromStorage() {
 }
 
 function showError(message) {
-    const notification = document.createElement('div');
-    notification.className = 'notification notification-error';
-    notification.textContent = message;
-    notification.style.zIndex = '9999';
-    notification.style.position = 'fixed';
-    notification.style.top = '20px';
-    notification.style.right = '20px';
-    
-    document.body.appendChild(notification);
-    
-    setTimeout(() => {
-        if (document.body.contains(notification)) {
-            document.body.removeChild(notification);
-        }
-    }, 4000);
+    Toastify({
+        text: message,
+        duration: 4000,
+        gravity: "top",
+        position: "right",
+        backgroundColor: "#dc3545",
+        className: "toastify-error"
+    }).showToast();
 }
 
 function showSuccessMessage(message) {
-    const notification = document.createElement('div');
-    notification.className = 'notification notification-success';
-    notification.textContent = message;
-    
-    document.body.appendChild(notification);
-    
-    setTimeout(() => {
-        if (document.body.contains(notification)) {
-            document.body.removeChild(notification);
-        }
-    }, 3000);
+    Toastify({
+        text: message,
+        duration: 3000,
+        gravity: "top",
+        position: "right",
+        backgroundColor: "#28a745",
+        className: "toastify-success"
+    }).showToast();
 }
 
 function setupNavbarToggle() {

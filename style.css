@@ -1080,6 +1080,181 @@ background: #28a745;
   }
 }
 
+/* ============================== */
+/*        Galería Interactiva     */
+/* ============================== */
+
+.galeria-item {
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 10px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.galeria-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.galeria-imagen {
+  transition: transform 0.3s ease;
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.galeria-item:hover .galeria-imagen {
+  transform: scale(1.05);
+}
+
+.galeria-caption {
+  font-weight: 600;
+  color: #B22222;
+  font-size: 1.1rem;
+  padding: 10px;
+  background: white;
+  margin: 0;
+}
+
+.lista-platos-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 0 0 10px 10px;
+  padding: 15px;
+  transform: translateY(100%);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.lista-platos-container.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.lista-titulo {
+  color: #B22222;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  text-align: center;
+  border-bottom: 2px solid #B22222;
+  padding-bottom: 5px;
+}
+
+.lista-platos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.plato-item {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.plato-item:last-child {
+  border-bottom: none;
+}
+
+.plato-item:hover {
+  background-color: #f8f9fa;
+  border-radius: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+.plato-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3px;
+}
+
+.plato-nombre {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.plato-precio {
+  font-weight: 700;
+  color: #B22222;
+  font-size: 0.9rem;
+}
+
+.plato-descripcion {
+  color: #666;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  display: block;
+}
+
+.platos-preview {
+  text-align: center;
+  padding: 10px;
+  background: rgba(178, 34, 34, 0.1);
+  border-radius: 5px;
+  margin-top: 5px;
+}
+
+/* Animaciones para el spinner */
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* Responsive para móviles - Galería */
+@media (max-width: 768px) {
+  .galeria-imagen {
+    height: 200px;
+  }
+  
+  .lista-platos-container {
+    max-height: 250px;
+    padding: 10px;
+  }
+  
+  .plato-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  
+  .plato-precio {
+    align-self: flex-end;
+  }
+}
+
+
+/* ============================== */
+/*        Toastify Personalizado  */
+/* ============================== */
+
+.toastify-success {
+  background: linear-gradient(45deg, #28a745, #20c997) !important;
+}
+
+.toastify-error {
+  background: linear-gradient(45deg, #dc3545, #e74c3c) !important;
+}
+
+.toastify-info {
+  background: linear-gradient(45deg, #17a2b8, #20c997) !important;
+}
+
+
 
 
 
