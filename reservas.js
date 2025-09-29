@@ -1,12 +1,11 @@
-// Variables globales
+
 let reservas = [];
 
-// Elementos del DOM
 const reservaForm = document.getElementById('reservaForm');
 const fechaInput = document.getElementById('fecha');
 const horaInput = document.getElementById('hora');
 
-// Configuración de Toastify
+
 Toastify({
     text: "Sistema de reservas iniciado",
     duration: 2000,
@@ -16,7 +15,7 @@ Toastify({
     className: "toastify-success"
 }).showToast();
 
-// Inicialización cuando el DOM esté listo
+
 document.addEventListener('DOMContentLoaded', function() {
     try {
         initializeReservas();
@@ -25,22 +24,22 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-// Función principal de inicialización
+
 function initializeReservas() {
-    // Configurar fecha mínima (hoy)
+
     setMinDate();
     
-    // Cargar reservas existentes
+
     loadReservasFromStorage();
     
-    // Configurar event listeners
+
     setupEventListeners();
     
-    // Mostrar toast de bienvenida
+
     showWelcomeToast();
 }
 
-// Configurar fecha mínima
+
 function setMinDate() {
     const today = new Date();
     const year = today.getFullYear();
@@ -52,19 +51,14 @@ function setMinDate() {
     fechaInput.value = minDate;
 }
 
-// Configurar event listeners
+
 function setupEventListeners() {
-    // Event listener para el formulario
     reservaForm.addEventListener('submit', function(e) {
         e.preventDefault();
         procesarReserva();
     });
-    
-    // Event listeners para validación en tiempo real
     fechaInput.addEventListener('change', validateFecha);
     horaInput.addEventListener('change', validateHora);
-    
-    // Event listener para validar si es hoy
     fechaInput.addEventListener('change', function() {
         if (isToday()) {
             setMinTime();
@@ -74,7 +68,7 @@ function setupEventListeners() {
     });
 }
 
-// Validar fecha
+
 function validateFecha() {
     const fecha = new Date(fechaInput.value);
     const today = new Date();
@@ -89,7 +83,7 @@ function validateFecha() {
     return true;
 }
 
-// Validar hora
+
 function validateHora() {
     const hora = horaInput.value;
     const [hours, minutes] = hora.split(':').map(Number);
@@ -119,7 +113,7 @@ function validateHora() {
     return true;
 }
 
-// Verificar si la fecha seleccionada es hoy
+    // Verificar si la fecha seleccionada es hoy
 function isToday() {
     const selectedDate = new Date(fechaInput.value);
     const today = new Date();
@@ -127,7 +121,7 @@ function isToday() {
     return selectedDate.toDateString() === today.toDateString();
 }
 
-// Establecer hora mínima si es hoy
+    // Establecer hora mínima si es hoy
 function setMinTime() {
     const now = new Date();
     const nextHour = now.getHours() + 1;
@@ -140,38 +134,31 @@ function setMinTime() {
     }
 }
 
-// Resetear hora mínima
+
 function resetMinTime() {
     horaInput.min = '10:00';
 }
 
-// Procesar reserva
+
 async function procesarReserva() {
     try {
-        // Validar formulario
         if (!validateForm()) {
             return;
         }
         
-        // Obtener datos del formulario
         const reservaData = getFormData();
         
-        // Verificar disponibilidad
         if (!checkDisponibilidad(reservaData)) {
             return;
         }
-        
-        // Mostrar confirmación
+
         const confirmed = await showConfirmationModal(reservaData);
         
         if (confirmed) {
-            // Guardar reserva
             saveReserva(reservaData);
             
-            // Mostrar éxito
             showSuccessModal(reservaData);
             
-            // Limpiar formulario
             resetForm();
         }
         
@@ -180,7 +167,7 @@ async function procesarReserva() {
     }
 }
 
-// Validar formulario completo
+
 function validateForm() {
     const nombre = document.getElementById('nombre').value.trim();
     const email = document.getElementById('email').value.trim();
@@ -188,30 +175,25 @@ function validateForm() {
     const hora = horaInput.value;
     const personas = parseInt(document.getElementById('personas').value);
     
-    // Validar nombre
     if (!nombre || nombre.length < 2) {
         showErrorToast('El nombre debe tener al menos 2 caracteres');
         return false;
     }
     
-    // Validar email
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!email || !emailRegex.test(email)) {
         showErrorToast('Por favor, ingresa un email válido');
         return false;
     }
     
-    // Validar fecha
     if (!fecha || !validateFecha()) {
         return false;
     }
     
-    // Validar hora
     if (!hora || !validateHora()) {
         return false;
     }
     
-    // Validar personas
     if (!personas || personas < 1 || personas > 6) {
         showErrorToast('La cantidad de personas debe ser entre 1 y 6');
         return false;
@@ -220,7 +202,7 @@ function validateForm() {
     return true;
 }
 
-// Obtener datos del formulario
+
 function getFormData() {
     return {
         id: generateReservaId(),
@@ -235,12 +217,9 @@ function getFormData() {
     };
 }
 
-// Verificar disponibilidad
 function checkDisponibilidad(reservaData) {
     const reservasExistentes = getReservasDelDia(reservaData.fecha);
     
-    // Simular verificación de disponibilidad
-    // En un sistema real, esto consultaría la base de datos
     if (reservasExistentes.length >= 20) {
         showErrorToast('No hay disponibilidad para esta fecha. Por favor, elige otra fecha.');
         return false;
@@ -249,12 +228,10 @@ function checkDisponibilidad(reservaData) {
     return true;
 }
 
-// Obtener reservas del día
 function getReservasDelDia(fecha) {
     return reservas.filter(reserva => reserva.fecha === fecha);
 }
 
-// Mostrar modal de confirmación
 async function showConfirmationModal(reservaData) {
     const result = await Swal.fire({
         title: 'Confirmar Reserva',
@@ -279,23 +256,19 @@ async function showConfirmationModal(reservaData) {
     return result.isConfirmed;
 }
 
-// Guardar reserva
+
 function saveReserva(reservaData) {
     reservas.push(reservaData);
     
-    // Mantener solo las últimas 50 reservas
     if (reservas.length > 50) {
         reservas = reservas.slice(-50);
     }
     
-    // Guardar en localStorage
     localStorage.setItem('reservasRestoIvan', JSON.stringify(reservas));
     
-    // Mostrar toast de confirmación
     showSuccessToast('Reserva confirmada exitosamente');
 }
 
-// Mostrar modal de éxito
 function showSuccessModal(reservaData) {
     Swal.fire({
         title: '¡Reserva Confirmada!',
@@ -312,19 +285,16 @@ function showSuccessModal(reservaData) {
     });
 }
 
-// Limpiar formulario
 function resetForm() {
     reservaForm.reset();
     setMinDate();
     resetMinTime();
 }
 
-// Generar ID único para reserva
 function generateReservaId() {
     return 'RES-' + Date.now().toString(36).toUpperCase();
 }
 
-// Cargar reservas desde localStorage
 function loadReservasFromStorage() {
     try {
         const savedReservas = localStorage.getItem('reservasRestoIvan');
@@ -336,7 +306,6 @@ function loadReservasFromStorage() {
     }
 }
 
-// Mostrar toast de bienvenida
 function showWelcomeToast() {
     Toastify({
         text: "¡Bienvenido! Complete el formulario para hacer su reserva",
@@ -348,7 +317,7 @@ function showWelcomeToast() {
     }).showToast();
 }
 
-// Mostrar toast de error
+
 function showErrorToast(message) {
     Toastify({
         text: message,
@@ -360,7 +329,7 @@ function showErrorToast(message) {
     }).showToast();
 }
 
-// Mostrar toast de éxito
+
 function showSuccessToast(message) {
     Toastify({
         text: message,
@@ -372,7 +341,7 @@ function showSuccessToast(message) {
     }).showToast();
 }
 
-// Mostrar mensaje de error con SweetAlert
+
 function showErrorMessage(message) {
     Swal.fire({
         icon: 'error',
@@ -382,7 +351,6 @@ function showErrorMessage(message) {
     });
 }
 
-// Formatear fecha para display
 function formatDateForDisplay(dateString) {
     const date = new Date(dateString);
     return date.toLocaleDateString('es-ES', {
@@ -393,7 +361,6 @@ function formatDateForDisplay(dateString) {
     });
 }
 
-// Formatear fecha para input
 function formatDate(date) {
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, '0');

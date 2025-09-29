@@ -1,8 +1,8 @@
-// Variables globales
+
 let historialCuentas = [];
 let selectedTipOption = null;
 
-// Elementos del DOM
+
 const calculatorForm = document.getElementById('calculatorForm');
 const tipSection = document.getElementById('tipSection');
 const customTip = document.getElementById('customTip');
@@ -10,7 +10,7 @@ const resultSection = document.getElementById('resultSection');
 const historySection = document.getElementById('historySection');
 const historyList = document.getElementById('historyList');
 
-// Inicialización
+
 setupEventListeners();
 loadHistoryFromStorage();
 setupNavbarToggle();
@@ -76,7 +76,7 @@ function calcularDivisionCuenta() {
         return;
     }
 
-    // Calcular propina
+
     let tipAmount = 0;
     if (includeTip && selectedTipOption !== '0') {
         if (selectedTipOption === 'custom') {
@@ -103,13 +103,11 @@ function calcularDivisionCuenta() {
         montoPorPersona: amountPerPerson
     };
 
-    // Mostrar resultado
+
     mostrarResultado(resultado);
-    
-    // Guardar en historial
     guardarEnHistorial(resultado);
     
-    // Limpiar formulario
+
     calculatorForm.reset();
     tipSection.style.display = 'none';
     customTip.classList.remove('show');
@@ -124,10 +122,8 @@ function mostrarResultado(resultado) {
     document.getElementById('peopleCountResult').textContent = resultado.cantidadComensales;
     document.getElementById('perPersonAmount').textContent = `$${resultado.montoPorPersona.toFixed(2)}`;
 
-    // Mostrar sección de resultados
+
     resultSection.classList.add('show');
-    
-    // Scroll suave a los resultados
     resultSection.scrollIntoView({ behavior: 'smooth' });
 }
 
@@ -139,7 +135,6 @@ function guardarEnHistorial(resultado) {
     
     historialCuentas.push(cuentaHistorial);
     
-    // Guardar en localStorage
     localStorage.setItem('historialCalculadora', JSON.stringify(historialCuentas));
     
     updateHistoryDisplay();

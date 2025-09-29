@@ -19,7 +19,6 @@
     <meta name="msapplication-config" content="assets/favicons/browserconfig.xml">
     <meta name="theme-color" content="#ffffff">
     <link rel="stylesheet" href="style.css">
-    <!-- SweetAlert2 para notificaciones elegantes -->
     <link rel="stylesheet" href="assets/libs/sweetalert2/sweetalert2.min.css">
     <script src="assets/libs/sweetalert2/sweetalert2.min.js"></script>
 </head>
@@ -81,24 +80,19 @@
       </div>
     </nav>
   </header>
-    <!-- Contenido de la Galeria -->
   <main>
   <section class="galeria py-5 bg-light">
     <div class="container">
       <h2 class="text-center mb-4">Nuestra Galería</h2>
       <p class="text-center text-muted mb-4">Haz clic en las imágenes para explorar nuestros platos</p>
       
-      <!-- Spinner de carga -->
       <div id="loadingSpinner" class="text-center" style="display: none;">
         <div class="spinner-border text-primary" role="status">
           <span class="visually-hidden">Cargando...</span>
         </div>
         <p class="mt-2">Cargando galería...</p>
       </div>
-      
-      <!-- Contenedor dinámico de la galería -->
       <div class="row g-4" id="galeriaContainer">
-        <!-- El contenido se generará dinámicamente con JavaScript -->
       </div>
     </div>
   </section>

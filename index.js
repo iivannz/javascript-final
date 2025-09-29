@@ -1,8 +1,7 @@
-// Variables globales
+
 let historialCuentas = [];
 let selectedTipOption = null;
 
-// Elementos del DOM
 const calculatorForm = document.getElementById('calculatorForm');
 const tipSection = document.getElementById('tipSection');
 const customTip = document.getElementById('customTip');
@@ -10,14 +9,13 @@ const resultSection = document.getElementById('resultSection');
 const historySection = document.getElementById('historySection');
 const historyList = document.getElementById('historyList');
 
-// Event listeners
+
 document.addEventListener('DOMContentLoaded', function() {
     setupEventListeners();
     loadHistoryFromStorage();
 });
 
 function setupEventListeners() {
-    // Manejar cambios en la selección de propina
     document.querySelectorAll('input[name="includeTip"]').forEach(radio => {
         radio.addEventListener('change', function() {
             if (this.value === 'yes') {
@@ -30,17 +28,13 @@ function setupEventListeners() {
         });
     });
 
-    // Manejar selección de opciones de propina
     document.querySelectorAll('.tip-option').forEach(option => {
         option.addEventListener('click', function() {
-            // Remover selección previa
             document.querySelectorAll('.tip-option').forEach(opt => opt.classList.remove('selected'));
             
-            // Seleccionar la opción actual
             this.classList.add('selected');
             selectedTipOption = this.dataset.tip;
             
-            // Mostrar/ocultar campo de propina personalizada
             if (selectedTipOption === 'custom') {
                 customTip.classList.add('show');
             } else {
@@ -49,13 +43,11 @@ function setupEventListeners() {
         });
     });
 
-    // Manejar envío del formulario
     calculatorForm.addEventListener('submit', function(e) {
         e.preventDefault();
         calcularDivisionCuenta();
     });
 
-    // Botones de historial
     document.getElementById('showHistory').addEventListener('click', function() {
         toggleHistorySection();
     });
@@ -66,12 +58,11 @@ function setupEventListeners() {
 }
 
 function calcularDivisionCuenta() {
-    // Obtener valores del formulario
+
     const totalPrice = parseFloat(document.getElementById('totalPrice').value);
     const peopleCount = parseInt(document.getElementById('peopleCount').value);
     const includeTip = document.querySelector('input[name="includeTip"]:checked')?.value === 'yes';
 
-    // Validaciones
     if (!totalPrice || totalPrice <= 0) {
         showError('Por favor, ingrese un precio válido mayor a 0.');
         return;
@@ -87,7 +78,6 @@ function calcularDivisionCuenta() {
         return;
     }
 
-    // Calcular propina
     let tipAmount = 0;
     if (includeTip && selectedTipOption !== '0') {
         if (selectedTipOption === 'custom') {
@@ -102,11 +92,10 @@ function calcularDivisionCuenta() {
         }
     }
 
-    // Calcular total con propina
     const totalWithTip = totalPrice + tipAmount;
     const amountPerPerson = totalWithTip / peopleCount;
 
-    // Crear objeto de resultado
+
     const resultado = {
         precioTotal: totalPrice,
         cantidadComensales: peopleCount,
@@ -116,13 +105,13 @@ function calcularDivisionCuenta() {
         montoPorPersona: amountPerPerson
     };
 
-    // Mostrar resultado
+
     mostrarResultado(resultado);
     
-    // Guardar en historial
+
     guardarEnHistorial(resultado);
     
-    // Limpiar formulario
+
     calculatorForm.reset();
     tipSection.style.display = 'none';
     customTip.classList.remove('show');
@@ -131,17 +120,16 @@ function calcularDivisionCuenta() {
 }
 
 function mostrarResultado(resultado) {
-    // Actualizar valores en la interfaz
     document.getElementById('originalPrice').textContent = `$${resultado.precioTotal.toFixed(2)}`;
     document.getElementById('tipAmount').textContent = `$${resultado.propina.toFixed(2)}`;
     document.getElementById('totalWithTip').textContent = `$${resultado.totalConPropina.toFixed(2)}`;
     document.getElementById('peopleCountResult').textContent = resultado.cantidadComensales;
     document.getElementById('perPersonAmount').textContent = `$${resultado.montoPorPersona.toFixed(2)}`;
 
-    // Mostrar sección de resultados
+
     resultSection.classList.add('show');
     
-    // Scroll suave a los resultados
+
     resultSection.scrollIntoView({ behavior: 'smooth' });
 }
 
@@ -153,10 +141,10 @@ function guardarEnHistorial(resultado) {
     
     historialCuentas.push(cuentaHistorial);
     
-    // Guardar en localStorage
+
     localStorage.setItem('historialCuentas', JSON.stringify(historialCuentas));
     
-    // Actualizar historial en la interfaz
+
     updateHistoryDisplay();
 }
 
@@ -236,10 +224,10 @@ function loadHistoryFromStorage() {
 }
 
 function showError(message) {
-    alert(message); // Por ahora usamos alert, pero podrías crear una función más elegante
+    alert(message);
 }
 
-// Función para formatear moneda
+
 function formatCurrency(amount) {
     return new Intl.NumberFormat('es-ES', {
         style: 'currency',
